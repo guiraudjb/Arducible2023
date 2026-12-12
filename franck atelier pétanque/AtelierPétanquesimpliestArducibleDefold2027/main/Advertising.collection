@@ -1,0 +1,100 @@
+name: "Advertising"
+instances {
+  id: "readyToGo"
+  prototype: "/GameObjects/labels/readyToGo.go"
+  position {
+    x: 1860.0
+    y: 60.0
+    z: 0.5
+  }
+}
+instances {
+  id: "Background"
+  prototype: "/main/Background.go"
+  position {
+    z: -0.9
+  }
+}
+scale_along_z: 0
+embedded_instances {
+  id: "go"
+  data: "components {\n"
+  "  id: \"Advertising\"\n"
+  "  component: \"/Scripts/Advertising.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"/home/adm1/arducible2023/Arducible2023/Arducible.png\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 1920.0\\n"
+  "  y: 1080.0\\n"
+  "}\\n"
+  "pivot: PIVOT_S\\n"
+  "text: \\\"Before playing,\\\\n"
+  "\\\"\\n"
+  "  \\\" Make sure you have connected your petanque board \\\\n"
+  "\\\"\\n"
+  "  \\\"to you device using USB or Bluetooth controler.\\\\n"
+  "\\\"\\n"
+  "  \\\"Don\\\\\\\'t be stupid,If you are playing indoor, use soft ball.\\\\n"
+  "\\\"\\n"
+  "  \\\"Children must play under adult survey.\\\\n"
+  "\\\"\\n"
+  "  \\\"CREDIT  :\\\\n"
+  "\\\"\\n"
+  "  \\\"Game developper - Jean-Baptiste GUIRAUD\\\\n"
+  "\\\"\\n"
+  "  \\\"Font - (c)1997-2003 Yuji Adachi\\\\n"
+  "\\\"\\n"
+  "  \\\"\\\"\\n"
+  "font: \\\"/GameObjects/labels/SmallArcadeFont.font\\\"\\n"
+  "material: \\\"/builtins/fonts/label.material\\\"\\n"
+  "\"\n"
+  "  position {\n"
+  "    y: 20.0\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: 960.0
+  }
+}
+embedded_instances {
+  id: "go1"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"Arducible\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/GameSprites.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 1187.0
+    y: 430.0
+  }
+}
+embedded_instances {
+  id: "bandeau_credits"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"bandeau_credits\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/GameSprites.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 960.0
+    y: 150.0
+    z: -0.5
+  }
+}

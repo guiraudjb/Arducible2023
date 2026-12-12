@@ -1,0 +1,13 @@
+-- Fond d'écran choisi selon l'écran (collection) en cours.
+-- Images : assets/Images/Background/<nom>.jpg, déclarées dans assets/background.atlas
+local FONDS = {
+	[hash("Advertising")] = "splash",  -- écran de démarrage (crédits)
+	[hash("GameInfo")]    = "accueil", -- écran d'accueil (règles, compte à rebours)
+	[hash("level")]       = "partie",  -- pendant la partie
+	[hash("ending")]      = "fin",     -- affichage du score final
+}
+
+function init(self)
+	local fond = FONDS[msg.url().socket] or "accueil"
+	sprite.play_flipbook("#sprite", fond)
+end
