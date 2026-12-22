@@ -10,7 +10,6 @@ local durees = require "Scripts.durees"
 
 local AUDIO = msg.url("quizz", "/audio", "audio")
 local CHOIX_X = { C.L * 3 / 20, C.L * 10 / 20, C.L * 17 / 20 }
-local HIT = { [hash("hit1")] = 1, [hash("hit2")] = 2, [hash("hit3")] = 3 }
 local PORTRAIT_H = C.H * 0.14
 local BOULE_TAILLE = vmath.vector3(C.L * 0.14, C.H * 0.25, 0)
 
@@ -192,8 +191,7 @@ function on_message(self, message_id, message)
 end
 
 function on_input(self, action_id, action)
-	if not action.pressed then return end
-	local i = HIT[action_id]
+	local i = C.boule(action_id, action)
 	if i then
 		if self.phase == "explanation" then
 			-- passer l'explication de Fanny
@@ -202,7 +200,7 @@ function on_input(self, action_id, action)
 		else
 			repondre(self, i)
 		end
-	elseif action_id == hash("test_fin") and C.TEST then
+	elseif action_id == hash("test_fin") and action.pressed and C.TEST then
 		-- mode test : sauter au dernier pays du mode
 		if self.position < #self.tiers then aller_pays(self, #self.tiers) end
 	end

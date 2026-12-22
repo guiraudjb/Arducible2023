@@ -5,12 +5,13 @@ sur la base du projet *Simpliest Atelier Petanque Shooting* 2027.
 
 - 115 pays × 5 questions (pétanque et culture générale), modes **Tour complet** ou un continent.
 - Réponse avec les trois boules du socle : **E** (gauche), **R** (centre), **T** (droite).
+  Sur tablette ou téléphone : toucher le tiers gauche, central ou droit de l'écran.
 - **Pas de chronomètre** : le joueur a tout son temps pour répondre.
 - Après chaque réponse : bonne réponse en vert (boule dorée), explication lue par la voix
   (E/R/T pour passer), récap du pays, puis pays suivant (fond, portrait de Fanny, hymne).
 - High score du Tour complet enregistré sur la machine.
 
-Autres touches : Échap = quitter, ← = couper/remettre la musique, → = retour à l'écran titre.
+Autres touches : Échap (ou Retour sur Android) = quitter, ← = couper/remettre la musique, → = retour à l'écran titre.
 
 ## Données et médias
 

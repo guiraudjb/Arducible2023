@@ -27,8 +27,7 @@ function update(self, dt)
 end
 
 function on_input(self, action_id, action)
-	if self.t >= durees.splash and action.pressed
-		and (action_id == hash("hit1") or action_id == hash("hit2") or action_id == hash("hit3")) then
+	if self.t >= durees.splash and C.boule(action_id, action) then
 		C.ecran("choix_mode")
 	end
 end

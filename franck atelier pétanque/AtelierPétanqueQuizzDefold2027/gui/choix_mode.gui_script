@@ -65,15 +65,16 @@ function update(self, dt)
 end
 
 function on_input(self, action_id, action)
-	if self.reste or not action.pressed then return end
+	local b = C.boule(action_id, action)
+	if self.reste or not b then return end
 	local nb = #C.donnees().modes
-	if action_id == hash("hit1") then
+	if b == 1 then
 		self.index = (self.index - 2) % nb + 1
 		afficher_mode(self)
-	elseif action_id == hash("hit3") then
+	elseif b == 3 then
 		self.index = self.index % nb + 1
 		afficher_mode(self)
-	elseif action_id == hash("hit2") then
+	elseif b == 2 then
 		valider(self)
 	end
 end

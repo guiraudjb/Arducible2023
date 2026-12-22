@@ -159,6 +159,18 @@ function M.enregistrer_high_score(score)
 	sys.save(fichier_score, { score = score })
 end
 
+-- Boule visée (1 = gauche, 2 = centre, 3 = droite) : touches E/R/T (socle,
+-- clavier) ou toucher / clic sur le tiers gauche, central ou droit de l'écran
+-- (tablette, téléphone). nil pour toute autre action.
+local HIT = { [hash("hit1")] = 1, [hash("hit2")] = 2, [hash("hit3")] = 3 }
+function M.boule(action_id, action)
+	if not action.pressed then return nil end
+	if HIT[action_id] then return HIT[action_id] end
+	if action_id == hash("touch") and action.x then
+		return math.min(3, math.max(1, math.floor(action.x / (M.L / 3)) + 1))
+	end
+end
+
 -- Changement d'écran / musique (Scripts/main.script)
 function M.ecran(nom)
 	msg.post("main:/loader#main", "changeScene", { newScene = nom })
