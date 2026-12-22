@@ -1,0 +1,100 @@
+-- Sons du quizz chargés à la demande depuis quizz_data/ (resource.set_sound) :
+-- narration (file question puis choix, ou explication) et hymne du pays en
+-- fondu croisé sur deux composants A/B. Messages reçus (de quizz.gui_script) :
+--   voix {fichiers = {hash, ...}}  remplace la file et coupe ce qui joue ;
+--                                  répond "voix_finie" {demande} quand la file est vide
+--                                  (demande = numéro renvoyé tel quel)
+--   stop_voix
+--   hymne {fichier = "hymnes/xxx.ogg"}  fondu vers l'hymne de ce pays ("" = silence)
+--   stop_tout
+--   bonne                           bruitage de bonne réponse (Son3)
+local FONDU = 1.0        -- ANTHEM_CROSSFADE_MS du World Tour, en secondes
+local GAIN_HYMNE = 0.35  -- sous la voix
+local HYMNES = { "#hymne_a", "#hymne_b" }
+
+local function charger(composant, chemin)
+	local data = sys.load_resource("/quizz_data/" .. chemin)
+	if not data then return false end
+	sound.stop(composant)
+	resource.set_sound(go.get(composant, "sound"), data)
+	return true
+end
+
+local suivante
+
+local function voix_finie(self, jeton)
+	if jeton == self.jeton then suivante(self) end
+end
+
+suivante = function(self)
+	while #self.file > 0 do
+		local h = table.remove(self.file, 1)
+		if h ~= "" and charger("#voix", "voix/" .. h .. ".ogg") then
+			local jeton = self.jeton
+			sound.play("#voix", nil, function(self, id)
+				if id == hash("sound_done") then voix_finie(self, jeton) end
+			end)
+			return
+		end
+	end
+	if self.demandeur then
+		msg.post(self.demandeur, "voix_finie", { demande = self.demande })
+		self.demandeur = nil
+	end
+end
+
+function init(self)
+	self.file = {}
+	self.jeton = 0
+	self.actif = 1          -- composant hymne qui joue (1 = A, 2 = B)
+	self.gains = { 0, 0 }
+	self.cibles = { 0, 0 }
+end
+
+function update(self, dt)
+	for i = 1, 2 do
+		local g, c = self.gains[i], self.cibles[i]
+		if g ~= c then
+			local pas = GAIN_HYMNE * dt / FONDU
+			g = (g < c) and math.min(c, g + pas) or math.max(c, g - pas)
+			self.gains[i] = g
+			sound.set_gain(HYMNES[i], g)
+			if g == 0 then sound.stop(HYMNES[i]) end
+		end
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("voix") then
+		self.jeton = self.jeton + 1
+		sound.stop("#voix")
+		self.file = {}
+		for _, h in ipairs(message.fichiers or {}) do table.insert(self.file, h) end
+		self.demandeur = sender
+		self.demande = message.demande
+		suivante(self)
+	elseif message_id == hash("stop_voix") then
+		self.jeton = self.jeton + 1
+		self.file = {}
+		self.demandeur = nil
+		sound.stop("#voix")
+	elseif message_id == hash("hymne") then
+		-- fondu de sortie de l'ancien, fondu d'entrée du nouveau sur l'autre composant
+		self.cibles[self.actif] = 0
+		local nouveau = 3 - self.actif
+		if message.fichier ~= "" and charger(HYMNES[nouveau], message.fichier) then
+			self.gains[nouveau] = 0
+			sound.play(HYMNES[nouveau], { gain = 0 })
+			self.cibles[nouveau] = GAIN_HYMNE
+			self.actif = nouveau
+		end
+	elseif message_id == hash("stop_tout") then
+		self.jeton = self.jeton + 1
+		self.file = {}
+		self.demandeur = nil
+		sound.stop("#voix")
+		for i = 1, 2 do sound.stop(HYMNES[i]); self.gains[i] = 0; self.cibles[i] = 0 end
+	elseif message_id == hash("bonne") then
+		sound.play("#bonne")
+	end
+end

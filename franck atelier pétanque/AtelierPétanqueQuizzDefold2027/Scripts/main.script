@@ -1,0 +1,74 @@
+-- Chargeur d'écrans (collectionproxy) + musique de menu.
+-- Écrans : Advertising (titre) -> choix_mode (mode + décompte) -> quizz -> ending
+local PISTES = { intro = "BackgroundMusic#intro", menu = "BackgroundMusic#menu" }
+local GAIN = { intro = 0.6, menu = 0.5 }
+
+local function couper(self)
+	for _, url in pairs(PISTES) do sound.stop(url) end
+	self.fondu = nil
+end
+
+local function jouer(self, piste)
+	couper(self)
+	self.piste = piste
+	if piste and PISTES[piste] and self.musique_active then
+		sound.play(PISTES[piste], { gain = GAIN[piste] })
+	end
+end
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	self.musique_active = true
+	self.currentScene = ""
+	changeScene(self, "Advertising")
+end
+
+function changeScene(self, pCurrentScene)
+	if pCurrentScene ~= self.currentScene then
+		if self.currentScene ~= "" then
+			msg.post("/loader#" .. self.currentScene, "unload")
+		end
+		msg.post("/loader#" .. pCurrentScene, "load")
+		self.currentScene = pCurrentScene
+	end
+end
+
+function update(self, dt)
+	-- Fondu de sortie de la musique (décompte avant la partie)
+	if self.fondu and self.piste and PISTES[self.piste] then
+		self.fondu.t = self.fondu.t + dt
+		local k = math.max(0, 1 - self.fondu.t / self.fondu.duree)
+		sound.set_gain(PISTES[self.piste], GAIN[self.piste] * k)
+		if k <= 0 then couper(self); self.piste = nil end
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("changeScene") then
+		changeScene(self, message.newScene)
+	elseif message_id == hash("proxy_loaded") then
+		msg.post(sender, "init")
+		msg.post(sender, "enable")
+	elseif message_id == hash("musique") then
+		if message.fondu then
+			self.fondu = { t = 0, duree = message.fondu }
+		elseif message.piste ~= self.piste then
+			jouer(self, message.piste)
+		end
+	end
+end
+
+function on_input(self, action_id, action)
+	if not action.pressed then return end
+	if action_id == hash("escape") then
+		msg.post("@system:", "exit", { code = 0 })
+	elseif action_id == hash("left") then
+		-- couper / remettre la musique de menu
+		self.musique_active = not self.musique_active
+		if self.musique_active then jouer(self, self.piste) else
+			for _, url in pairs(PISTES) do sound.stop(url) end
+		end
+	elseif action_id == hash("right") then
+		changeScene(self, "Advertising")
+	end
+end

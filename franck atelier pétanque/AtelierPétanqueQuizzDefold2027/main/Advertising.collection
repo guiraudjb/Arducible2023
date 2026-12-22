@@ -1,0 +1,6 @@
+name: "Advertising"
+instances {
+  id: "ecran"
+  prototype: "/gui/titre.go"
+}
+scale_along_z: 0

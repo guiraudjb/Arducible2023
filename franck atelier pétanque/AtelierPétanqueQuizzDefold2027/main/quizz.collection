@@ -1,0 +1,10 @@
+name: "quizz"
+instances {
+  id: "ecran"
+  prototype: "/gui/quizz.go"
+}
+instances {
+  id: "audio"
+  prototype: "/GameObjects/audio.go"
+}
+scale_along_z: 0

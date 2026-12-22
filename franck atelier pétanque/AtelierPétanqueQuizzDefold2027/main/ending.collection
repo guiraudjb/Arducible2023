@@ -1,0 +1,6 @@
+name: "ending"
+instances {
+  id: "ecran"
+  prototype: "/gui/fin.go"
+}
+scale_along_z: 0

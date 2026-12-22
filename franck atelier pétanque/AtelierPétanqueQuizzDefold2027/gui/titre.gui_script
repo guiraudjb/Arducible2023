@@ -1,0 +1,34 @@
+-- Écran titre (splash puis attente) : TitleScreenWorldTour, musique d'intro puis
+-- de menu, HIGH SCORE du tour complet. Le joueur lance la partie en tirant
+-- sur une boule (E/R/T) : pas de crédit, comme le FREEPLAY du World Tour.
+local C = require "Scripts.commun"
+local durees = require "Scripts.durees"
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	C.image("titre", "ecrans/titre.jpg", vmath.vector3(C.L / 2, C.H / 2, 0))
+	C.affiche("HIGH SCORE", C.pos(C.L / 2, C.H * 1 / 20), "affiche_grand", "bleu")
+	C.affiche(string.format("%d / %d", C.high_score(), C.total_questions()),
+		C.pos(C.L / 2, C.H * 3 / 20), "affiche_grand", "bleu")
+	self.appel = C.affiche("tire sur une boule pour jouer", C.pos(C.L / 2, C.H * 3 / 4), "affiche_grand", "jaune")
+	C.affiche("FREEPLAY", C.pos(C.L * 18 / 20, C.H * 19 / 20), "affiche_petit", "jaune")
+	C.montrer_affiche(self.appel, false)
+	self.t = 0
+	C.musique("intro")
+end
+
+function update(self, dt)
+	self.t = self.t + dt
+	if self.t >= durees.splash then
+		C.musique("menu")
+		-- clignotement (affichage du World Tour : 500 ms)
+		C.montrer_affiche(self.appel, math.floor(self.t * 2) % 2 == 0)
+	end
+end
+
+function on_input(self, action_id, action)
+	if self.t >= durees.splash and action.pressed
+		and (action_id == hash("hit1") or action_id == hash("hit2") or action_id == hash("hit3")) then
+		C.ecran("choix_mode")
+	end
+end

@@ -1,0 +1,414 @@
+{
+  :bundle {
+    :android {
+      :architectures #{
+        "arm64-android"
+        "armv7-android"
+        "x86_64-android"
+      }
+      :build_report false
+      :bundle_format #{
+        "apk"
+      }
+      :contentless false
+      :download_size_report false
+      :install false
+      :key-pass ""
+      :keystore ""
+      :keystore-pass ""
+      :launch false
+      :liveupdate false
+      :texture_compression "enabled"
+      :variant "release"
+      :with_symbols true
+    }
+    :last-bundle-command :project.bundle-windows
+    :linux {
+      :build_report false
+      :contentless false
+      :liveupdate false
+      :platform "x86_64-linux"
+      :texture_compression "enabled"
+      :variant "debug"
+      :with_symbols true
+    }
+    :output-directory "/home/adm1/Projets/Dépots_Publics/Arducible2023/franck atelier pétanque/build2027"
+    :windows {
+      :build_report false
+      :contentless false
+      :liveupdate false
+      :platform "x86_64-win32"
+      :texture_compression "enabled"
+      :variant "debug"
+      :with_symbols true
+    }
+  }
+  :code {
+    :breakpoints [
+    ]
+  }
+  :scene {
+    :resource-settings {
+      "/assets/background.atlas" {
+        :camera {
+          :focus-point [
+            1698.7952021321676
+            1378.3925513429795
+            0.0
+          ]
+          :fov-x 15224.634992924965
+          :fov-y 6392.539618691045
+          :mode-2d true
+          :position [
+            1698.7952021321676
+            1378.3925513429795
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/Advertising.collection" {
+        :camera {
+          :focus-point [
+            1051.5850409558784
+            688.6627925867347
+            -0.25
+          ]
+          :fov-x 2536.476327847887
+          :fov-y 1431.7531473229426
+          :mode-2d true
+          :position [
+            1051.5850409558784
+            688.6627925867347
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/Background.go" {
+        :camera {
+          :focus-point [
+            960.0
+            540.0
+            0.0
+          ]
+          :fov-x 3741.593314763231
+          :fov-y 2112.0
+          :mode-2d true
+          :position [
+            960.0
+            540.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/Cible1.go" {
+        :camera {
+          :focus-point [
+            0.0
+            0.0
+            0.0
+          ]
+          :fov-x 1987.7214484679669
+          :fov-y 1122.0000000000002
+          :mode-2d true
+          :position [
+            0.0
+            0.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/GameInfo.collection" {
+        :camera {
+          :focus-point [
+            962.0
+            537.0
+            0.5
+          ]
+          :fov-x 3741.59331476323
+          :fov-y 2111.9999999999995
+          :mode-2d true
+          :position [
+            962.0
+            537.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/ending.collection" {
+        :camera {
+          :focus-point [
+            1016.0085083817289
+            622.4287769382198
+            0.5
+          ]
+          :fov-x 2401.7032020625893
+          :fov-y 1355.6783797806127
+          :mode-2d true
+          :position [
+            1016.0085083817289
+            622.4287769382198
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/engine.go" {
+        :camera {
+          :focus-point [
+            0.0
+            0.0
+            0.0
+          ]
+          :fov-x 249.43955431754907
+          :fov-y 140.80000000000018
+          :mode-2d true
+          :position [
+            0.0
+            0.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/level.collection" {
+        :camera {
+          :focus-point [
+            928.0
+            508.0
+            0.5
+          ]
+          :fov-x 3866.3130919220057
+          :fov-y 2182.4
+          :mode-2d true
+          :position [
+            928.0
+            508.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+      "/main/main.collection" {
+        :camera {
+          :focus-point [
+            0.0
+            0.0
+            0.0
+          ]
+          :fov-x 3.897493036211822
+          :fov-y 2.2000000000000695
+          :mode-2d true
+          :position [
+            0.0
+            0.0
+            5000.0
+          ]
+          :projection :orthographic
+          :rotation [
+            0.0
+            0.0
+            0.0
+            1.0
+          ]
+        }
+      }
+    }
+  }
+  :workflow {
+    :open-tabs [
+      [
+        [
+          "/assets/background.atlas"
+          :scene
+        ]
+        [
+          "/main/Background.go"
+          :scene
+        ]
+        [
+          "/main/Cible1.go"
+          :scene
+        ]
+        [
+          "/main/Advertising.collection"
+          :scene
+        ]
+        [
+          "/main/ending.collection"
+          :scene
+        ]
+        [
+          "/main/engine.go"
+          :scene
+        ]
+        [
+          "/main/level.collection"
+          :scene
+        ]
+        [
+          "/main/GameInfo.collection"
+          :scene
+        ]
+        [
+          "/main/main.collection"
+          :scene
+        ]
+        [
+          "/Scripts/Advertising.script"
+          :code
+        ]
+        [
+          "/Scripts/background.script"
+          :code
+        ]
+        [
+          "/Scripts/main.script"
+          :code
+        ]
+        [
+          "/Scripts/GameInfo.script"
+          :code
+        ]
+        [
+          "/Scripts/ending.script"
+          :code
+        ]
+        [
+          "/Scripts/gestioninterruptionlevel.script"
+          :code
+        ]
+        [
+          "/Scripts/cible1.script"
+          :code
+        ]
+        [
+          "/Scripts/durees.lua"
+          :code
+        ]
+      ]
+    ]
+    :recent-files [
+      [
+        "/assets/background.atlas"
+        :scene
+      ]
+      [
+        "/main/Background.go"
+        :scene
+      ]
+      [
+        "/main/Cible1.go"
+        :scene
+      ]
+      [
+        "/main/Advertising.collection"
+        :scene
+      ]
+      [
+        "/main/ending.collection"
+        :scene
+      ]
+      [
+        "/main/engine.go"
+        :scene
+      ]
+      [
+        "/main/level.collection"
+        :scene
+      ]
+      [
+        "/main/GameInfo.collection"
+        :scene
+      ]
+      [
+        "/main/main.collection"
+        :scene
+      ]
+      [
+        "/Scripts/Advertising.script"
+        :code
+      ]
+      [
+        "/Scripts/background.script"
+        :code
+      ]
+      [
+        "/Scripts/main.script"
+        :code
+      ]
+      [
+        "/Scripts/GameInfo.script"
+        :code
+      ]
+      [
+        "/Scripts/ending.script"
+        :code
+      ]
+      [
+        "/Scripts/gestioninterruptionlevel.script"
+        :code
+      ]
+      [
+        "/Scripts/cible1.script"
+        :code
+      ]
+      [
+        "/Scripts/durees.lua"
+        :code
+      ]
+    ]
+  }
+}

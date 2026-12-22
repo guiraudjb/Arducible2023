@@ -1,0 +1,29 @@
+script: "/gui/titre.gui_script"
+fonts {
+  name: "quizz_titre"
+  font: "/assets/fonts/quizz_titre.font"
+}
+fonts {
+  name: "quizz_question"
+  font: "/assets/fonts/quizz_question.font"
+}
+fonts {
+  name: "quizz_choix"
+  font: "/assets/fonts/quizz_choix.font"
+}
+fonts {
+  name: "quizz_recap"
+  font: "/assets/fonts/quizz_recap.font"
+}
+fonts {
+  name: "affiche_grand"
+  font: "/assets/fonts/affiche_grand.font"
+}
+fonts {
+  name: "affiche_petit"
+  font: "/assets/fonts/affiche_petit.font"
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT
+max_nodes: 512
+max_dynamic_textures: 32

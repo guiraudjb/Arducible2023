@@ -1,0 +1,10 @@
+name: "main"
+instances {
+  id: "BackgroundMusic"
+  prototype: "/GameObjects/BackgroundMusic.go"
+}
+embedded_instances {
+  id: "loader"
+  data: "components {\n  id: \"main\"\n  component: \"/Scripts/main.script\"\n}\nembedded_components {\n  id: \"Advertising\"\n  type: \"collectionproxy\"\n  data: \"collection: \\\"/main/Advertising.collection\\\"\\nexclude: false\\n\"\n}\nembedded_components {\n  id: \"choix_mode\"\n  type: \"collectionproxy\"\n  data: \"collection: \\\"/main/choix_mode.collection\\\"\\nexclude: false\\n\"\n}\nembedded_components {\n  id: \"quizz\"\n  type: \"collectionproxy\"\n  data: \"collection: \\\"/main/quizz.collection\\\"\\nexclude: false\\n\"\n}\nembedded_components {\n  id: \"ending\"\n  type: \"collectionproxy\"\n  data: \"collection: \\\"/main/ending.collection\\\"\\nexclude: false\\n\"\n}\n"
+}
+scale_along_z: 0

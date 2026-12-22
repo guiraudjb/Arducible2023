@@ -1,0 +1,6 @@
+name: "choix_mode"
+instances {
+  id: "ecran"
+  prototype: "/gui/choix_mode.go"
+}
+scale_along_z: 0

@@ -1,0 +1,36 @@
+-- Écran de fin (draw_ending_text de main_quizz.py) : score sur le mode joué ;
+-- HIGH SCORE et « New record !!! » seulement pour le Tour complet (un score
+-- sur un continent n'est pas comparable). Retour à l'écran titre après durees.fin.
+local C = require "Scripts.commun"
+local durees = require "Scripts.durees"
+
+function init(self)
+	local p = C.partie
+	C.image("fin", "ecrans/fin.jpg", vmath.vector3(C.L / 2, C.H / 2, 0))
+	if p.tour_complet then
+		C.affiche("HIGH SCORE", C.pos(C.L / 2, C.H * 1 / 20), "affiche_grand", "bleu")
+		C.affiche(string.format("%d / %d", C.high_score(), C.total_questions()), C.pos(C.L / 2, C.H * 3 / 20), "affiche_grand", "bleu")
+	else
+		C.affiche((string.upper(C.donnees().modes[p.mode].nom):gsub("é", "É")), C.pos(C.L / 2, C.H * 1 / 20), "affiche_grand", "bleu")
+	end
+	local couleur = p.record and "vert" or "jaune"
+	self.clignote = {
+		C.affiche("YOUR SCORE", C.pos(C.L / 2, C.H * 11 / 20), "affiche_grand", couleur),
+		C.affiche(string.format("%d / %d", p.score, p.max), C.pos(C.L / 2, C.H * 13 / 20), "affiche_grand", couleur),
+	}
+	if p.record then
+		table.insert(self.clignote, C.affiche("New record !!!", C.pos(C.L / 2, C.H * 9 / 20), "affiche_petit", "vert"))
+	else
+		self.clignote = {}
+	end
+	C.affiche("FREEPLAY", C.pos(C.L * 18 / 20, C.H * 19 / 20), "affiche_petit", "jaune")
+	self.t = 0
+end
+
+function update(self, dt)
+	self.t = self.t + dt
+	for _, a in ipairs(self.clignote) do C.montrer_affiche(a, math.floor(self.t * 2) % 2 == 0) end
+	if self.t >= durees.fin then
+		C.ecran("Advertising")
+	end
+end

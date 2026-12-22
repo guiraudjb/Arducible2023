@@ -1,0 +1,79 @@
+-- Choix du mode (Tour complet ou un continent) puis décompte « GAME START IN ».
+-- Carrousel E (précédent) / R (valider) / T (suivant), matérialisé par les
+-- trois boules du socle. Pas de lancement automatique : le joueur prend son temps.
+local C = require "Scripts.commun"
+local durees = require "Scripts.durees"
+
+local function afficher_mode(self)
+	local m = C.donnees().modes[self.index]
+	C.maj_texte(self.nom, m.nom)
+	C.maj_texte(self.nb, string.format("%d pays", #m.pays))
+end
+
+local function boule(id, x, y, w, h)
+	return (C.image(id, "ecrans/boule.png", C.pos(x, y), vmath.vector3(w, h, 0)))
+end
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	C.image("titre", "ecrans/titre.jpg", vmath.vector3(C.L / 2, C.H / 2, 0))
+	local titre = C.texte_panneau("Choisis ton mode de jeu", C.pos(C.L / 2, C.H * 0.16), "quizz_titre", C.COULEUR.texte)
+	local bw, bh = C.L * 0.07, C.H * 0.10
+	self.boules = {
+		boule("boule_g", C.L * 0.12, C.H * 0.5, bw, bh),
+		boule("boule_d", C.L * 0.88, C.H * 0.5, bw, bh),
+		boule("boule_c", C.L * 0.5, C.H * 0.72, bw, bh),
+	}
+	self.nom = C.texte_panneau("", C.pos(C.L / 2, C.H / 2), "quizz_recap", C.COULEUR.bonne)
+	self.nb = C.texte_panneau("", C.pos(C.L / 2, C.H * 0.62), "quizz_question", C.COULEUR.texte)
+	local valider = C.texte_panneau("Valider", C.pos(C.L / 2, C.H * 0.82), "quizz_choix", C.COULEUR.texte)
+	self.ecran_choix = { titre, self.nom, self.nb, valider }
+	self.index = C.partie.mode or 1
+	afficher_mode(self)
+	-- décompte (caché tant que le mode n'est pas validé)
+	self.decompte = {
+		C.affiche("HIGH SCORE", C.pos(C.L / 2, C.H * 1 / 20), "affiche_grand", "bleu"),
+		C.affiche(string.format("%d / %d", C.high_score(), C.total_questions()), C.pos(C.L / 2, C.H * 3 / 20), "affiche_grand", "bleu"),
+		C.affiche("GAME START", C.pos(C.L / 2, C.H * 8 / 20), "affiche_grand", "vert"),
+		C.affiche("IN", C.pos(C.L / 2, C.H * 10 / 20), "affiche_grand", "vert"),
+	}
+	self.chiffre = C.affiche("", C.pos(C.L / 2, C.H * 12 / 20), "affiche_grand", "vert")
+	table.insert(self.decompte, self.chiffre)
+	for _, a in ipairs(self.decompte) do C.montrer_affiche(a, false) end
+	self.reste = nil
+	C.musique("menu")
+end
+
+local function valider(self)
+	C.partie.mode = self.index
+	for _, o in ipairs(self.ecran_choix) do C.montrer(o, false) end
+	for _, n in ipairs(self.boules) do gui.set_enabled(n, false) end
+	for _, a in ipairs(self.decompte) do C.montrer_affiche(a, true) end
+	self.reste = durees.accueil
+	C.musique(nil, 9)  -- fondu de la musique de menu (9 s dans le World Tour)
+end
+
+function update(self, dt)
+	if self.reste then
+		self.reste = self.reste - dt
+		C.maj_affiche(self.chiffre, tostring(math.max(0, math.ceil(self.reste))))
+		if self.reste <= 0 then
+			self.reste = nil
+			C.ecran("quizz")
+		end
+	end
+end
+
+function on_input(self, action_id, action)
+	if self.reste or not action.pressed then return end
+	local nb = #C.donnees().modes
+	if action_id == hash("hit1") then
+		self.index = (self.index - 2) % nb + 1
+		afficher_mode(self)
+	elseif action_id == hash("hit3") then
+		self.index = self.index % nb + 1
+		afficher_mode(self)
+	elseif action_id == hash("hit2") then
+		valider(self)
+	end
+end
